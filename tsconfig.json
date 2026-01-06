@@ -1,0 +1,12 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./apps/api-server" },
+    { "path": "./apps/ai-brain" },
+    { "path": "./apps/tts-worker" },
+    { "path": "./apps/obs-controller" },
+    { "path": "./apps/avatar-controller" },
+    { "path": "./apps/chat-ingest" }
+  ]
+}

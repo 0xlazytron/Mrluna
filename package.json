@@ -1,0 +1,15 @@
+{
+  "name": "mrluna_streamer",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n shared,api,ui -c magenta,cyan,green \"npm run dev --prefix packages/shared\" \"npm run dev --prefix apps/api-server\" \"npm run dev --prefix apps/operator-panel\"",
+    "dev:all": "concurrently -n shared,api,ui,brain,tts,obs,avatar,chat -c magenta,cyan,green,yellow,blue,white,red,gray \"npm run dev --prefix packages/shared\" \"npm run dev --prefix apps/api-server\" \"npm run dev --prefix apps/operator-panel\" \"npm run dev --prefix apps/ai-brain\" \"npm run dev --prefix apps/tts-worker\" \"npm run dev --prefix apps/obs-controller\" \"npm run dev --prefix apps/avatar-controller\" \"npm run dev --prefix apps/chat-ingest\"",
+    "build": "npm run build --prefix packages/shared && npm run build --prefix apps/api-server && npm run build --prefix apps/operator-panel",
+    "typecheck": "tsc -b && npm run typecheck --prefix apps/operator-panel",
+    "lint": "npm run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "^5.7.2"
+  }
+}

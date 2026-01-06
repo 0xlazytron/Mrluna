@@ -1,0 +1,76 @@
+AI Casino Streamer – Technical Briefing
+Platform: Kick & YouTube Live
+Project Goal: Realistic AI-powered live casino streamer with human operator control
+1. Project Overview
+The goal is to build a highly realistic AI-powered virtual streamer ("AI Host") for live casino
+streams on Kick and YouTube. The AI host (Mr. Luna) acts as a presenter and commentator,
+while a human operator remains fully in control of gameplay actions (game selection, bet size,
+spins). The AI reacts in real time to chat messages, game events, and promotional events.
+2. Core Principles
+• AI Host is clearly disclosed as an AI / virtual streamer.
+• Human operator always controls gameplay (no autonomous bot betting).
+• Real-time reactions to chat, wins, losses, bonuses, and promotions.
+• Strict compliance guardrails (no guaranteed wins, no loss-chasing encouragement).
+3. System Architecture (High Level)
+• Chat Integration Service (Kick + YouTube)
+• Game Telemetry / Operator Input Service
+• Promotion & Bonus Event Service
+• AI Brain (Dialogue & Commentary Engine)
+• Text-to-Speech (TTS) & Audio Pipeline
+• Avatar Controller (Lip-sync & Emotes)
+• OBS Controller (Scenes, Overlays, Alerts)
+• Operator Control Panel (Web UI)
+• Central Event Bus & Logging
+4. Chat Integration (Kick & YouTube)
+• Connect to Kick and YouTube live chats.
+• Normalize messages into a unified format.
+• Support commands: !bonus, !weekly, !mysterious, !cashback, !moneyrain, !vip.
+• Spam filtering, rate limiting, and moderation flags.
+• Optional: AI can respond directly in chat.
+5. Game Telemetry / Gameplay State
+• Preferred: Manual operator input via web panel (game name, bet, win, feature).
+• Optional: Semi-automatic OCR/screen parsing (higher complexity, less reliable).
+• Generate structured events for spins, wins, features, and big wins.
+6. Promotion & Bonus System
+• Predefined bonus data objects (Weekly Card, Mysterious Card, Money Rain, Cashback,
+VIP).
+• Triggers via operator panel, backend API, or schedule.
+• AI explains bonuses contextually and non-intrusively.
+7. AI Brain (Dialogue Engine)
+• Persona-based prompt (Mr. Luna tone, style, catchphrases).
+• State machine (intro, gameplay, big win, promo explanation, chat Q&A;).
+• Context memory (current game, last wins, active promo).
+• Priority handling (big wins > features > chat questions > small talk).
+• Compliance guardrails (no guaranteed profit, responsible gambling reminders).
+8. Text-to-Speech & Audio
+• Low-latency TTS with natural voice.
+• Speech queue with optional interruption for big events.
+• Virtual audio device routed into OBS.
+9. Avatar Control
+• Lip-sync driven by TTS audio.
+• Emote/animation triggers based on events (big win, feature, promo).
+• Control via WebSocket / OSC / MIDI (depending on avatar software).
+10. OBS Integration
+• OBS WebSocket control for scenes and overlays.
+• Dynamic text updates (lower thirds, bonus banners).
+• Alert animations for big wins, Money Rain, VIP rank-ups.
+11. Operator Control Panel
+• Start/stop AI speaking.
+• Manual triggers for bonuses and big wins.
+• Game and bet input controls.
+• Emergency mute / panic button.
+12. Event Bus & Logging
+• Central event bus (WebSocket or Pub/Sub).
+• Unified event schema with timestamps.
+• Persistent logging for debugging and compliance.
+13. Definition of Done
+• AI reacts within 1–3 seconds to chat and game events.
+• No prohibited statements generated.
+• Stable simultaneous streaming on Kick and YouTube.
+• Operator can override or stop AI at any time.
+14. Suggested Tech Stack
+• Backend: Node.js or Python.
+• Real-time: WebSockets.
+• Frontend (Operator Panel): React / Vue.
+• OBS: OBS WebSocket.
+• Avatar: Live2D or VRM with external control.
